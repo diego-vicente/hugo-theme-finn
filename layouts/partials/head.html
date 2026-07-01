@@ -8,6 +8,11 @@
   <link rel = 'canonical' href = '{{ .Permalink }}'>
   {{ range .Site.Params.relMe }}<link rel="me" href="{{ . }}">
   {{ end }}
+  {{/* standard.site verification: publication site-wide, document per-post from frontmatter atUri. */}}
+  {{ with .Site.Params.standardSitePublicationUri }}<link rel="site.standard.publication" href="{{ . | safeURL }}">
+  {{ end }}
+  {{ with .Params.atUri }}<link rel="site.standard.document" href="{{ . | safeURL }}">
+  {{ end }}
   {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="all,follow">
