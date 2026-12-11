@@ -121,3 +121,86 @@
     }
   }
 };
+// Menu icons: entries with params.icon, and the children of a menu group (see menu_link.html).
+$nav-icon-size: 1.2em;
+$nav-choices-gap: .5em;
+$nav-choices-open-width: 8em;
+$nav-item-spacing: 15px;
+$nav-reveal-duration: .25s;
+$nav-hover-reveal-delay: 1s;
+
+.nav-logo svg,
+.nav-choices svg {
+  display: block;
+  width: auto;
+  height: $nav-icon-size;
+}
+
+// Collapsed until the group is hovered or holds keyboard focus, so Tab still reaches every icon.
+.nav-choices {
+  display: inline-flex;
+  overflow: hidden;
+  align-items: center;
+  gap: $nav-choices-gap;
+  max-width: 0;
+  vertical-align: middle;
+  opacity: 0;
+  transition: max-width $nav-reveal-duration ease, opacity $nav-reveal-duration ease, margin-left $nav-reveal-duration ease;
+
+  a:hover,
+  a:focus-visible {
+    opacity: .6;
+  }
+  // overflow: hidden clips an outer focus ring, so draw it inside the icon.
+  a:focus-visible {
+    outline-offset: -2px;
+  }
+}
+// Hover waits before it opens the group, and closes it at once. Keyboard focus opens it at once.
+.nav-group:hover .nav-choices,
+.nav-group:focus-within .nav-choices {
+  margin-left: $nav-choices-gap;
+  max-width: $nav-choices-open-width;
+  opacity: 1;
+  transition-delay: $nav-hover-reveal-delay;
+}
+.nav-group:focus-within .nav-choices {
+  transition-delay: 0s;
+}
+@media (hover: none) {
+  .nav-choices {
+    margin-left: $nav-choices-gap;
+    max-width: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-choices {
+    transition: none;
+  }
+}
+
+// The theme spaces every menu link with a right margin. Inside a group, the spacing moves to the end of the icons.
+#header #nav ul,
+#header-post #nav,
+#nav-footer,
+#footer {
+  li.nav-logo {
+    margin-right: 10px;
+    border-right: 0;
+  }
+  .nav-group > a {
+    margin-right: 0;
+  }
+  .nav-choices {
+    margin-right: $nav-item-spacing;
+
+    a {
+      margin-right: 0;
+      background-image: none;
+    }
+  }
+  li:last-child .nav-choices {
+    margin-right: 0;
+  }
+}

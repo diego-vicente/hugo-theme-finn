@@ -6,7 +6,7 @@
     <span id="nav">
       <ul>
         {{ range .Site.Menus.main }} 
-        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{ partial "menu_link.html" . }}
         {{ end }}
       </ul>
     </span>

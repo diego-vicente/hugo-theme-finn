@@ -1,0 +1,22 @@
+{{- /*
+One menu entry.
+- With params.icon set, shows assets/icons/<icon>.svg inline (no extra request), labelled by its name.
+- With children, shows its name as a text link, followed by the children as icons that
+  expand on hover or keyboard focus (always shown on devices without hover).
+*/ -}}
+{{- define "partials/menu_icon_link.html" -}}
+{{- $iconPath := printf "icons/%s.svg" .Params.icon -}}
+{{- $svg := resources.Get $iconPath -}}
+{{- if not $svg }}{{ errorf "menu icon %q not found" $iconPath }}{{ end -}}
+<a href="{{ .URL }}" aria-label="{{ .Name }}" title="{{ .Name }}">{{ $svg.Content | safeHTML }}</a>
+{{- end -}}
+
+{{- if .HasChildren -}}
+<li class="nav-group"><a href="{{ .URL }}">{{ .Name }}</a><span class="nav-choices">
+  {{- range .Children }}{{ partial "menu_icon_link.html" . }}{{ end -}}
+</span></li>
+{{- else if .Params.icon -}}
+<li class="nav-logo">{{ partial "menu_icon_link.html" . }}</li>
+{{- else -}}
+<li><a href="{{ .URL }}">{{ .Name }}</a></li>
+{{- end -}}
